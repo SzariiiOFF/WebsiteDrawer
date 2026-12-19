@@ -1,12 +1,24 @@
 body
 {
     margin: 0;
-    background: #6b2b82;
     display: flex;
     justify-content: center;
     min-height: 100vh;
     align-items: center;
     overflow: hidden;
+
+    background-color: #12304a;
+    background-image: radial-gradient(circle, white 2px, transparent 3px), radial-gradient(circle, white 1px, transparent 2px);
+    background-size: 90px 90px, 50px 50px;
+    animation: snow 2s linear infinite;
+}
+
+@keyframes snow
+{
+    to
+    {
+        background-position: 0 90px, 25px 85px;
+    }
 }
 
 .desk
@@ -14,9 +26,9 @@ body
     position: relative;
     width: 700px;
     height: 400px;
-    border: 4px solid black;
+    border: 7.5px solid black;
     border-radius: 2.5%;
-    background: #eeeeee;
+    background-image: linear-gradient(135deg, white, red, white, white, red, white, white, red, white, white, red, white);
     z-index: 1;
 }
 
@@ -29,13 +41,161 @@ body
 
 .drawer
 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     position: absolute;
     box-sizing: border-box;
+    box-shadow: inset 0 0 20px rgb(0, 0, 0, 1);
     width: 300px;
     height: 150px;
-    border: 3px solid green;
-    background: #cccccc;
+    border: 5px solid black;
+    border-radius: 5px;
+    background-image: linear-gradient(135deg, white, green, white, white, green, white, white, green, white, white, green, white);
     z-index: 0;
+}
+
+.drawer img
+{
+    max-width: 100%;
+    max-height: 100px;
+    margin: 0 auto;
+    padding: 8px 8px 26px;
+    background: whitesmoke;
+    box-shadow: 0 4px 10px rgb(0, 0, 0, 0.5);
+    transform: rotate(-5deg);
+}
+
+.pull
+{
+    position: absolute;
+    border-radius: 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.pull::before,
+.pull::after
+{
+    content: "";
+    position: absolute;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+#pull-top
+{
+    top: -30px;
+    width: 125px;
+    height: 7.5px;
+    background: gold;
+    left: 50%;
+    margin-left: -62.5px;
+    border-radius: 25%;
+}
+
+#pull-top::before,
+#pull-top::after {
+    top: 100%;
+    width: 10px;
+    height: 15px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-top::before
+{
+    left: 20%;
+}
+
+#pull-top::after
+{
+    right: 20%;
+}
+
+#pull-left
+{
+    left: -30px;
+    width: 7.5px;
+    height: 125px;
+    background: gold;
+    top: 50%;
+    margin-top: -62.5px;
+    border-radius: 25%;
+}
+
+#pull-left::before,
+#pull-left::after {
+    left: 100%;
+    width: 15px;
+    height: 10px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-left::before
+{
+    top: 20%;
+}
+
+#pull-left::after
+{
+    bottom: 20%;
+}
+
+#pull-right
+{
+    right: -30px;
+    width: 7.5px;
+    height: 125px;
+    background: gold;
+    top: 50%;
+    margin-top: -62.5px;
+    border-radius: 25%;
+}
+
+#pull-right::before,
+#pull-right::after {
+    right: 100%;
+    width: 15px;
+    height: 10px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-right::before
+{
+    top: 20%;
+}
+
+#pull-right::after
+{
+    bottom: 20%;
+}
+
+#pull-bottom
+{
+    bottom: -30px;
+    width: 125px;
+    height: 7.5px;
+    background: gold;
+    left: 50%;
+    margin-left: -62.5px;
+    border-radius: 25%;
+}
+
+#pull-bottom::before,
+#pull-bottom::after {
+    bottom: 100%;
+    width: 10px;
+    height: 15px;
+    background: linear-gradient(90deg, #8a6a1c, #c9a13b, #8a6a1c);
+}
+
+#pull-bottom::before
+{
+    left: 20%;
+}
+
+#pull-bottom::after
+{
+    right: 20%;
 }
 
 .magnifying-glass
@@ -57,11 +217,12 @@ body
 {
     content: "";
     position: absolute;
-    top: 70px;
-    left: 69px;
+    top: 69px;
+    left: 61px;
     width: 15px;
     height: 75px;
-    background: rgb(75, 25, 5);
+    background: linear-gradient(45deg, white, white, red, white, white, red, white, white, red);
+    border: 2.5px solid darkred;
     border-radius: 6px;
     transform: rotate(-45deg);
     transform-origin: top center;
@@ -73,10 +234,12 @@ body
     width: 80px;
     height: 80px;
     background-image: url("Object.png");
-    background-size: 25px;
+    background-size: 50px;
     background-repeat: no-repeat;
     background-position: center;
     transition: background-size 0.3s;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
 }
 
 .object.big
@@ -183,7 +346,7 @@ body
 #list-drawer
 {
     top: 50%;
-    right: 8px;
+    right: 0px;
     width: 250px;
     height: 300px;
     margin-top: -150px;
@@ -209,7 +372,7 @@ body
 
 #song-drawer
 {
-    bottom: 8px;
+    bottom: 0px;
     left: 50%;
     width: 500px;
     height: 200px;
